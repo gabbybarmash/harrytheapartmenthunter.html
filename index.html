@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harry the Apartment Hunter</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f6f8fa;
+      color: #222;
+    }
+    header {
+      background: #3a5a40;
+      color: #fff;
+      padding: 32px 0 16px 0;
+      text-align: center;
+    }
+    nav {
+      background: #588157;
+      text-align: center;
+      padding: 12px 0;
+      position: relative;
+    }
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: .5px;
+      transition: color .2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: #f0a500;
+    }
+    .dropdown {
+      display: inline-block;
+      position: relative;
+    }
+    .dropdown-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: .5px;
+      cursor: pointer;
+      margin: 0 20px;
+      padding: 0;
+      outline: none;
+      transition: color .2s;
+    }
+    .dropdown-btn::after {
+      content: " ▼";
+      font-size: 0.8em;
+    }
+    .dropdown-btn:hover,
+    .dropdown:hover .dropdown-btn {
+      color: #f0a500;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff;
+      min-width: 220px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+      z-index: 10;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 8px;
+      padding: 8px 0;
+      margin-top: 8px;
+    }
+    .dropdown-content a {
+      color: #3a5a40;
+      padding: 10px 28px;
+      text-decoration: none;
+      display: block;
+      font-size: 1.05rem;
+      transition: background .15s, color .2s;
+      border: none;
+      background: none;
+    }
+    .dropdown-content a:hover {
+      background: #e9f5ec;
+      color: #588157;
+    }
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+      background-size: cover;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 0 2px 6px rgba(0,0,0,.45);
+      text-align: center;
+      padding: 40px 10px;
+    }
+    .section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .section h2 {
+      color: #3a5a40;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .about-text {
+      text-align: center;
+      font-size: 1.15rem;
+      color: #444;
+      margin-bottom: 10px;
+      min-height: 40px;
+    }
+    .contact {
+      background: #3a5a40;
+      color: #fff;
+      padding: 40px 10px;
+      text-align: center;
+      border-radius: 10px;
+    }
+    .contact input, .contact textarea, .contact select {
+      width: 90%;
+      max-width: 420px;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .contact textarea {
+      resize: vertical;
+    }
+    .contact label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 2px;
+      font-weight: 500;
+      color: #ffd677;
+      text-align: left;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .contact button {
+      background: #f0a500;
+      border: none;
+      padding: 12px 30px;
+      margin-top: 12px;
+      font-weight: bold;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      color: #222;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .contact button:hover {
+      background: #ffd677;
+    }
+    .getting-started-info {
+      background: #e9f5ec;
+      padding: 24px;
+      border-radius: 10px;
+      color: #222;
+      margin-bottom: 30px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 1px 4px rgba(90,120,100,0.12);
+    }
+    footer {
+      background: #283618;
+      color: #fff;
+      text-align: center;
+      padding: 18px 0;
+      font-size: 1rem;
+      margin-top: 40px;
+    }
+    @media (max-width: 600px) {
+      .dropdown-content {
+        left: 0;
+        transform: none;
+        min-width: 180px;
+      }
+      nav {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Harry the Apartment Hunter</h1>
+    <p><!-- Tagline left blank --></p>
+  </header>
+
+  <nav>
+    <a class="nav-link" href="#about">About</a>
+    <span class="dropdown" tabindex="0">
+      <button class="dropdown-btn" aria-haspopup="true" aria-expanded="false">Services</button>
+      <div class="dropdown-content" role="menu">
+        <a href="#service-free">Free Apartment Finding</a>
+        <a href="#service-tours">Apartment Tours</a>
+        <a href="#service-education">Rental Market Education</a>
+        <a href="#service-rentals">Apartment Rentals</a>
+        <a href="#service-neighborhood">Neighborhood Insights</a>
+        <a href="#service-custom">Customized Apartment Search</a>
+      </div>
+    </span>
+    <a class="nav-link" href="#getting-started">Getting Started</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero">
+    <div>Find Your Next Apartment With Ease</div>
+  </div>
+
+  <section id="about" class="section">
+    <h2>About</h2>
+    <div class="about-text"><!-- About info left blank --></div>
+  </section>
+
+  <section id="service-free" class="section">
+    <h2>Free Apartment Finding</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+  <section id="service-tours" class="section">
+    <h2>Apartment Tours</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+  <section id="service-education" class="section">
+    <h2>Rental Market Education</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+  <section id="service-rentals" class="section">
+    <h2>Apartment Rentals</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+  <section id="service-neighborhood" class="section">
+    <h2>Neighborhood Insights</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+  <section id="service-custom" class="section">
+    <h2>Customized Apartment Search</h2>
+    <div class="about-text"><!-- Description left blank --></div>
+  </section>
+
+  <section id="getting-started" class="section">
+    <h2>Getting Started</h2>
+    <div class="getting-started-info">
+      <strong>How to get in contact:</strong>
+      <br><br>
+      <strong>Office Address:</strong> <!-- Office address here -->
+      <br>
+      <strong>Phone Number:</strong> <!-- Phone number here -->
+      <br>
+      <strong>Email:</strong> <!-- Email address here -->
+      <br><br>
+      Please reach out using the contact form below or any of the methods listed above!
+    </div>
+    <form class="contact" style="background:#e9f5ec; color:#222;">
+      <label for="gs-name">Name</label>
+      <input id="gs-name" name="gs-name" type="text" placeholder="Your Name" required>
+
+      <label for="gs-phone">Phone Number</label>
+      <input id="gs-phone" name="gs-phone" type="tel" placeholder="Your Phone Number" required>
+
+      <label for="gs-email">Email</label>
+      <input id="gs-email" name="gs-email" type="email" placeholder="Your Email" required>
+
+      <label for="gs-bedrooms">Number of Bedrooms Interested In</label>
+      <select id="gs-bedrooms" name="gs-bedrooms" required>
+        <option value="" disabled selected>Select</option>
+        <option value="Studio">Studio</option>
+        <option value="1">1 Bedroom</option>
+        <option value="2">2 Bedrooms</option>
+        <option value="3">3 Bedrooms</option>
+        <option value="4+">4+ Bedrooms</option>
+      </select>
+
+      <label for="gs-budget">Budget</label>
+      <input id="gs-budget" name="gs-budget" type="text" placeholder="Your Budget" required>
+
+      <label for="gs-moveindate">Move-In Date</label>
+      <input id="gs-moveindate" name="gs-moveindate" type="date" required>
+
+      <label for="gs-credit">Credit</label>
+      <input id="gs-credit" name="gs-credit" type="text" placeholder="Your Credit Score or Status">
+
+      <label for="gs-rentalhistory">Rental History</label>
+      <textarea id="gs-rentalhistory" name="gs-rentalhistory" rows="2" placeholder="Describe your rental history"></textarea>
+
+      <label for="gs-background">About Your Background</label>
+      <textarea id="gs-background" name="gs-background" rows="2" placeholder="Tell us about yourself"></textarea>
+
+      <label for="gs-otherinfo">Other Information</label>
+      <textarea id="gs-otherinfo" name="gs-otherinfo" rows="2" placeholder="Any other information you'd like to share"></textarea>
+
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </section>
+
+  <section id="contact" class="section contact">
+    <h2>Contact</h2>
+    <p><!-- Contact prompt left blank --></p>
+    <form>
+      <input type="text" placeholder="Your Name" required><br>
+      <input type="email" placeholder="Your Email" required><br>
+      <textarea rows="5" placeholder="Your Message"></textarea><br>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Harry the Apartment Hunter | All rights reserved
+  </footer>
+</body>
+</html>
